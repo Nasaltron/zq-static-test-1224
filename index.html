@@ -1,0 +1,9 @@
+<!doctype html><meta charset=utf-8><title>SECURITY TEST</title>
+<h3>SECURITY TEST page (mugalatoogin)</h3>
+<iframe id=f width=1200 height=850 sandbox="allow-scripts allow-same-origin"></iframe>
+<script>
+// add ?control=1 to skip the history step
+var control=new URLSearchParams(location.search).get('control')==='1',n=0,f=document.getElementById('f');
+f.onload=function(){n++;document.title='loads '+n;if(n===2&&!control)setTimeout(function(){history.back()},1200)};
+f.src='https://cart.mybillie.com/'+'/'+location.host+location.pathname.replace(/[^/]*$/,'')+'p.html';
+</script>
